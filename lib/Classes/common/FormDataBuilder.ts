@@ -158,7 +158,7 @@ class FormDataBuilder {
         Array.isArray(value) && value.every(
           (item) => this.attachmentsHandler.isCustomFile(item)
             || (typeof File !== 'undefined' && item instanceof File)
-            || (typeof Blob !== 'undefined' && value instanceof Blob)
+            || (typeof Blob !== 'undefined' && item instanceof Blob)
             || this.attachmentsHandler.isBuffer(item)
             || this.attachmentsHandler.isStream(item)
         )

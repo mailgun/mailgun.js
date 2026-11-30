@@ -262,6 +262,13 @@ describe('FormDataBuilder', function () {
             size: 21
           });
         });
+
+        it('works with multiple Blob values', async () => {
+          const files = [new Blob(['first']), new Blob(['second file'])];
+          const { formData } = await builder.createFormData({ attachment: files });
+          const fdFiles = (formData as FormData).getAll('attachment') as File[];
+          expect(fdFiles.map((fdFile) => fdFile.size)).toEqual([5, 11]);
+        });
       });
     } else {
       // eslint-disable-next-line no-console
