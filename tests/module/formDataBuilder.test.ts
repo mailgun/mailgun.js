@@ -159,6 +159,20 @@ describe('FormDataBuilder', function () {
         expect(fdFiles.length).toEqual(2);
       });
 
+      it('sends the content of a ReadStream as a real Blob', async () => {
+        const file = {
+          filename: 'readStream.pdf',
+          contentType: 'application/pdf',
+          data: fs.createReadStream(filepath)
+        };
+        const { formData } = await builder.createFormData({ attachment: [file] });
+        const fdFile = (formData as FormData).get('attachment') as File;
+        expect(fdFile).toBeInstanceOf(Blob);
+        expect(fdFile.name).toEqual('readStream.pdf');
+        expect(fdFile.type).toEqual('application/pdf');
+        expect(Buffer.from(await fdFile.arrayBuffer())).toEqual(fs.readFileSync(filepath));
+      });
+
       it('works with String value', async () => {
         const { formData } = await builder.createFormData({ attachment: 'check,this,stuff,out' });
         const fdFile = (formData as FormData).get('attachment') as File;
