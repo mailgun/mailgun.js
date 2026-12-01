@@ -50,13 +50,15 @@ class FormDataBuilder {
       );
     }
 
-    const formData: NodeFormData | FormData = Object.keys(data)
-      .filter(function (key) { return data[key]; })
-      .reduce((formDataAcc: NodeFormData | FormData, key) => {
+    const keys = Object.keys(data).filter(function (key) { return data[key]; });
+    // One key after the other, so the parts keep the order they were given in.
+    const formData: NodeFormData | FormData = await keys.reduce(
+      async (formDataAccPromise: Promise<NodeFormData | FormData>, key) => {
+        const formDataAcc = await formDataAccPromise;
         if (this.fileKeys.includes(key)) {
           const attachmentValue = data[key];
           if (this.isMessageAttachment(attachmentValue)) {
-            this.addFilesToFD(key, attachmentValue, formDataAcc);
+            await this.addFilesToFD(key, attachmentValue, formDataAcc);
             return formDataAcc;
           }
           throw APIError.getUserDataError(
@@ -79,7 +81,9 @@ class FormDataBuilder {
 
         this.addCommonPropertyToFD(key, data[key], formDataAcc);
         return formDataAcc;
-      }, formDataInstance);
+      },
+      Promise.resolve(formDataInstance)
+    );
 
     const result = {
       formData,
@@ -167,16 +171,16 @@ class FormDataBuilder {
     );
   }
 
-  private addFilesToFD(
+  private async addFilesToFD(
     propertyName: typeof this.fileKeys[number],
     value: MessageAttachment,
     formDataInstance: NodeFormData | FormData
-  ): void {
-    const appendFileToFD = (
+  ): Promise<void> {
+    const appendFileToFD = async (
       originalKey: string,
       attachment: CustomFile | File | string| CustomFileData,
       formData: NodeFormData | FormData
-    ): void => {
+    ): Promise<void> => {
       const key = this.keyReplacementMap.get(originalKey) || originalKey;
 
       const objData = this.attachmentsHandler.convertToFDexpectedShape(attachment);
@@ -204,22 +208,29 @@ class FormDataBuilder {
         }
 
         if (this.attachmentsHandler.isStream(objData)) {
-          const blob = this.attachmentsHandler.getBlobFromStream(
+          // Spec FormData only takes a real Blob (undici in Node 24 checks
+          // instanceof), so the stream is read into one.
+          const blob = await this.attachmentsHandler.getBlobFromStream(
             objData as unknown as Readable,
-            options.knownLength as number
+            options.contentType
           );
           // Needs to be append for multiple files, otherwise only last file is attached.
-          browserFormData.append(key, blob as unknown as File, options.filename);
+          browserFormData.append(key, blob, options.filename);
         }
       }
     };
 
     if (Array.isArray(value)) {
-      value.forEach(function (item) {
-        appendFileToFD(propertyName, item, formDataInstance);
-      });
+      // One after the other, so the files keep the order they were given in.
+      const items = value as Array<CustomFile | File | string | CustomFileData>;
+      await items.reduce(
+        (previous: Promise<void>, item) => previous.then(
+          () => appendFileToFD(propertyName, item, formDataInstance)
+        ),
+        Promise.resolve()
+      );
     } else {
-      appendFileToFD(propertyName, value, formDataInstance);
+      await appendFileToFD(propertyName, value, formDataInstance);
     }
   }
 
