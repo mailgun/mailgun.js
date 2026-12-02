@@ -13,7 +13,7 @@ import {
 } from "../Common/index.js";
 
 export type AccountTemplatesQuery = TemplatesListQuery;
-export type AccountTemplateData = TemplateData
+export type AccountTemplateData = Partial<TemplateData> & {name: string};
 export type CreateAccountTemplateAPIResponse = CreateTemplateAPIResponse<AccountTemplateAPIResponse>;
 export type CreateAccountTemplateResult = CreateTemplateResult<AccountTemplate>
 export type ListAccountTemplatesResult = ListTemplatesResult<AccountTemplate>
@@ -137,7 +137,7 @@ export type AccountTemplateCopyAPIResponse = {
   status: number;
   body: {
     message: string;
-    failed_copies: AccountTemplateCopyRequest[];
+    failed_copies: AccountTemplateCopyRequest[] | null;
     error?: string;
   };
 }
@@ -145,7 +145,7 @@ export type AccountTemplateCopyAPIResponse = {
 export type AccountTemplateCopyResult = {
   status: number;
   message: string;
-  failed_copies: AccountTemplateCopyRequest[];
+  failed_copies: AccountTemplateCopyRequest[] | null;
   error?: string;
 }
 
