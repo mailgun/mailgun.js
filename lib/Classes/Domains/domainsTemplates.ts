@@ -20,13 +20,13 @@ import {
   NotificationAPIResponse,
   NotificationResult,
   ShortTemplateVersion,
-  TemplateQuery,
   TemplateVersion,
   UpdateOrDeleteDomainTemplateAPIResponse,
   UpdateOrDeleteDomainTemplateResult
 } from '../../Types/Domains/index.js';
 import NavigationThruPages from '../common/NavigationThruPages.js';
 import { IDomainTemplate, IDomainTemplatesClient } from '../../Interfaces/Domains/index.js';
+import { TemplateQuery } from '../../Types/Common/Templates.js';
 
 export class DomainTemplateItem implements IDomainTemplate {
   name : string;

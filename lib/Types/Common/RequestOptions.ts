@@ -12,7 +12,6 @@ import type {
   DomainsQuery,
   DomainTagsStatisticQuery,
   DomainTemplatesQuery,
-  TemplateQuery
 } from '../Domains/index.js';
 import type {
   InboxPlacementsData,
@@ -30,6 +29,8 @@ import { TagDeleteData, TagsUpdateData } from '../Tags/Tags.js';
 import { EmailQuery } from '../AccountManagement/AccountManagement.js';
 import { APIKeysQuery } from '../APIKeys/index.js';
 import { IPAddressQuery, IpPoolQuery } from './IP.js';
+import { TemplateQuery } from './Templates.js';
+import { CopyAccountTemplateVersionQuery } from '../AccountTemplates/index.js';
 
 export type OnCallEmptyHeaders = {
   [key: string]: undefined;
@@ -110,7 +111,8 @@ export type PutQueryTypes = EnableQuery |
   DkimSelectorQuery |
   SelfQuery |
   WebPrefixQuery |
-  LimitQuery;
+  LimitQuery |
+  CopyAccountTemplateVersionQuery;
 
 export type PutOptionsType = { query?: PutQueryTypes };
 
