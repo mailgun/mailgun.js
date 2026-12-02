@@ -1,5 +1,4 @@
 import { IWebHooksClient } from '../Webhooks/index.js';
-/* eslint-disable camelcase */
 import { IDomainsClient } from '../Domains/index.js';
 import { IEventClient } from '../EventClient/index.js';
 import { IStatsClient } from '../Stats/index.js';
@@ -22,6 +21,7 @@ import { ICustomMessageLimitClient } from '../CustomMessageLimit/ICustomMessageL
 import { IAccountManagementClient } from '../AccountManagement/IAccountManagementClient.js';
 import { IAPIKeysClient } from '../APIKeys/IAPIKeysClient.js';
 import { IUsersClient } from '../Users/IUsersClient.js';
+import { IAccountTemplatesClient } from '../AccountTemplates/IAccountTemplatesClient.js';
 
 export interface IMailgunClient {
     request: Request;
@@ -49,4 +49,5 @@ export interface IMailgunClient {
     accountManagement: IAccountManagementClient;
     apiKeys: IAPIKeysClient;
     users: IUsersClient;
+    accountTemplates: IAccountTemplatesClient;
 }

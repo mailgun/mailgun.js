@@ -181,7 +181,8 @@ class Request {
   put(url: string, data?: PutDataTypes, queryObject?: PutOptionsType)
     : Promise<APIResponse> {
     const isTagsUpdateData = data && 'tag' in data;
-    return this.command('put', url, data, { isApplicationJSON: isTagsUpdateData }, queryObject);
+    const isAccountTemplateCopyData = data && 'requests' in data;
+    return this.command('put', url, data, { isApplicationJSON: isTagsUpdateData || isAccountTemplateCopyData }, queryObject);
   }
 }
 

@@ -1,3 +1,4 @@
+import { TemplateQuery } from '../../Types/Common/Templates.js';
 import type {
   CreateDomainTemplateVersionResult,
   DomainTemplateData,
@@ -10,7 +11,6 @@ import type {
   MutateDomainTemplateVersionResult,
   NotificationResult,
   ShortTemplateVersion,
-  TemplateQuery,
   TemplateVersion,
   UpdateOrDeleteDomainTemplateResult
 } from '../../Types/Domains/DomainTemplates.js';

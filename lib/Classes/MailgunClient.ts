@@ -43,7 +43,8 @@ import {
   ICustomMessageLimitClient,
   IAccountManagementClient,
   IAPIKeysClient,
-  IUsersClient
+  IUsersClient,
+  IAccountTemplatesClient
 } from '../Interfaces/index.js';
 import SeedsListsClient from './InboxPlacements/SeedsLists/SeedsListsClient.js';
 import InboxPlacementsClient from './InboxPlacements/inboxPlacements.js';
@@ -63,6 +64,7 @@ import CustomMessageLimitClient from './CustomMessageLimit/CustomMessageLimit.js
 import AccountManagementClient from './AccountManagement/AccountManagement.js';
 import APIKeysClient from './APIKeys/APIKeysClient.js';
 import UsersClient from './Users/UsersClient.js';
+import AccountTemplatesClient from './AccountTemplates/AccountTemplates.js';
 
 export default class MailgunClient implements IMailgunClient {
   public request;
@@ -89,6 +91,7 @@ export default class MailgunClient implements IMailgunClient {
   public accountManagement: IAccountManagementClient;
   public apiKeys: IAPIKeysClient;
   public users: IUsersClient;
+  public accountTemplates: IAccountTemplatesClient;
 
   constructor(options: MailgunClientOptions, formData: InputFormData) {
     const config: RequestOptions = { ...options } as RequestOptions;
@@ -177,6 +180,7 @@ export default class MailgunClient implements IMailgunClient {
     this.accountManagement = new AccountManagementClient(this.request);
     this.apiKeys = new APIKeysClient(this.request);
     this.users = new UsersClient(this.request);
+    this.accountTemplates = new AccountTemplatesClient(this.request);
   }
 
   setSubaccount(subaccountId: string): void {
