@@ -21,3 +21,4 @@ export * from './CustomMessageLimit/CustomMessageLimitClient.js';
 export * from './AccountManagement/AccountManagement.js';
 export * from './APIKeys/index.js';
 export * from './Users/index.js';
+export * from './AccountTemplates/index.js';

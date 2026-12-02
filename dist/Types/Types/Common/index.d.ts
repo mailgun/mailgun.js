@@ -6,3 +6,4 @@ export * from './NavigationThruPages.js';
 export * from './RequestOptions.js';
 export * from './RequestProvider.js';
 export * from './IP.js';
+export * from './Templates.js';

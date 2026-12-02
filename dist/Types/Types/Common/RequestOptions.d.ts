@@ -4,7 +4,7 @@ import type { IPsListQuery } from '../IPs/index.js';
 import type { RoutesListQuery, RoutesMatchQuery } from '../Routes/index.js';
 import type { SubaccountsQuery } from '../Subaccounts/index.js';
 import type { WebhooksQuery } from '../Webhooks/index.js';
-import type { ConnectionSettings, DeletedDomainKeysQuery, DomainCredentialsQuery, DomainGetAPIQuery, DomainsQuery, DomainTagsStatisticQuery, DomainTemplatesQuery, TemplateQuery } from '../Domains/index.js';
+import type { ConnectionSettings, DeletedDomainKeysQuery, DomainCredentialsQuery, DomainGetAPIQuery, DomainsQuery, DomainTagsStatisticQuery, DomainTemplatesQuery } from '../Domains/index.js';
 import type { InboxPlacementsData, InboxPlacementsResultsApiQuery, SeedsListsAPIQuery, SeedsListsUpdatingData } from '../InboxPlacements/index.js';
 import type { ValidationQuery } from '../Validations/index.js';
 import type { IpPoolDeleteData, MultipleIps } from '../IPPools/index.js';
@@ -16,6 +16,8 @@ import { TagDeleteData, TagsUpdateData } from '../Tags/Tags.js';
 import { EmailQuery } from '../AccountManagement/AccountManagement.js';
 import { APIKeysQuery } from '../APIKeys/index.js';
 import { IPAddressQuery, IpPoolQuery } from './IP.js';
+import { TemplateQuery } from './Templates.js';
+import { CopyAccountTemplateVersionQuery } from '../AccountTemplates/index.js';
 export type OnCallEmptyHeaders = {
     [key: string]: undefined;
 };
@@ -52,7 +54,7 @@ type DkimSelectorQuery = ContainsPrefix<'dkim_selector='>;
 type SelfQuery = ContainsPrefix<'self='>;
 type WebPrefixQuery = ContainsPrefix<'web_prefix='>;
 type LimitQuery = ContainsPrefix<'limit='>;
-export type PutQueryTypes = EnableQuery | DkimSelectorQuery | SelfQuery | WebPrefixQuery | LimitQuery;
+export type PutQueryTypes = EnableQuery | DkimSelectorQuery | SelfQuery | WebPrefixQuery | LimitQuery | CopyAccountTemplateVersionQuery;
 export type PutOptionsType = {
     query?: PutQueryTypes;
 };
