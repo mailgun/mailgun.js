@@ -31,6 +31,7 @@ import {
   ListAccountTemplateVersionsAPIResponse,
   ListAccountTemplateVersionsResult,
   MessageResponseWithStatus,
+  TemplateAllowedHeaders,
   TemplateQuery,
   UpdateAccountTemplateResult,
   UpdateAccountTemplateVersionAPIResponse,
@@ -48,7 +49,7 @@ export default class AccountTemplatesClient
   constructor(request: Request) {
     super(request);
     this.request = request;
-    this.baseRoute = '/v4/templates/';
+    this.baseRoute = '/v4/templates';
   }
 
   private createTemplateObject(data: AccountTemplateAPIResponse): AccountTemplate {
@@ -117,6 +118,15 @@ export default class AccountTemplatesClient
     return data;
   }
 
+  private prepareData<T extends { headers?: TemplateAllowedHeaders }>(data: T) {
+    const { headers, ...templateData } = data;
+    const updatedData: Omit<T, 'headers'> & { headers?: string } = { ...templateData };
+    if (headers) {
+      updatedData.headers = JSON.stringify(headers);
+    }
+    return updatedData;
+  }
+
   /* Returns a list of account-level templates. */
   async list(query?: AccountTemplatesQuery): Promise<ListAccountTemplatesResult> {
     let updatedQuery = { ...query };
@@ -137,7 +147,8 @@ export default class AccountTemplatesClient
   async create(
     data: AccountTemplateData
   ): Promise<CreateAccountTemplateResult> {
-    const res = await this.request.postWithFD(this.baseRoute, data);
+    const preparedData = this.prepareData<AccountTemplateData>(data);
+    const res = await this.request.postWithFD(this.baseRoute, preparedData);
     return {
       status: res.status,
       message: res.body?.message,
@@ -202,7 +213,11 @@ export default class AccountTemplatesClient
     templateName: string,
     versionData: CreateAccountTemplateVersionData
   ): Promise<CreateAccountTemplateVersionResult> {
-    const res: CreateAccountTemplateVersionAPIResponse = await this.request.postWithFD(urljoin(this.baseRoute, templateName, '/versions'), versionData);
+    const preparedData = this.prepareData<CreateAccountTemplateVersionData>(versionData);
+    const res: CreateAccountTemplateVersionAPIResponse = await this.request.postWithFD(
+      urljoin(this.baseRoute, templateName, '/versions'),
+      preparedData
+    );
     return this.parseCreationVersionResponse(res);
   }
 
@@ -214,7 +229,11 @@ export default class AccountTemplatesClient
     versionName: string,
     versionData: UpdateAccountTemplateVersionData
   ): Promise<UpdateAccountTemplateVersionResult> {
-    const res: UpdateAccountTemplateVersionAPIResponse = await this.request.putWithFD(urljoin(this.baseRoute, templateName, '/versions/', versionName), versionData);
+    const preparedData = this.prepareData<UpdateAccountTemplateVersionData>(versionData);
+    const res: UpdateAccountTemplateVersionAPIResponse = await this.request.putWithFD(
+      urljoin(this.baseRoute, templateName, '/versions/', versionName),
+      preparedData
+    );
     return this.parseTemplateVersionResponse(res);
   }
 
@@ -259,7 +278,7 @@ export default class AccountTemplatesClient
     const res: CopyAccountTemplateVersionAPIResponse = await this.request.put(
       urljoin(this.baseRoute, templateName, '/versions/', versionName, '/copy', newVersionName),
       {},
-      {query}
+      { query }
     );
     return {
       status: res.status,
@@ -272,8 +291,7 @@ export default class AccountTemplatesClient
    * Renames the specified account level template
   */
   async renameTemplate(templateName: string, newTemplateName: string): Promise<UpdateAccountTemplateResult> {
-    const data = { name: newTemplateName }
-    const res: UpdateTemplateAPIResponse = await this.request.put(urljoin(this.baseRoute, templateName, '/rename'), data);
+    const res: UpdateTemplateAPIResponse = await this.request.put(urljoin(this.baseRoute, templateName, '/rename', newTemplateName));
     return {
       status: res.status,
       message: res.body?.message,
