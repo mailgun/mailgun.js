@@ -187,7 +187,11 @@ export default class DomainTemplatesClient
     templateName: string,
     query?: DomainTemplatesQuery
   ): Promise<ListDomainTemplateVersionsResult> {
-    return this.request.get(urljoin(this.baseRoute, domain, '/templates', templateName, '/versions'), query)
+    const { url, updatedQuery } = this.updateUrlAndQuery(
+      urljoin(this.baseRoute, domain, '/templates', templateName, '/versions'),
+      query
+    );
+    return this.request.get(url, updatedQuery)
       .then(
         (res: ListDomainTemplateVersionsAPIResponse) => this.parseListTemplateVersions(res)
       );

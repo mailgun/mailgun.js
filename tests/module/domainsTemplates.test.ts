@@ -564,6 +564,22 @@ describe('DomainsTemplatesClient', function () {
           }]
         }
       });
+
+      api.get('/v3/testDomain/templates/testTemplateName/versions')
+        .query({ page: 'next', p: 'initial', limit: '100' })
+        .reply(200, {
+          template: {
+            name: 'test_template',
+            versions: [{ tag: 'next-version', createdAt: 'Wed, 22 Dec 2021 10:00:00 UTC' }]
+          }
+        });
+
+      const nextPage = await client.listVersions('testDomain', 'testTemplateName', {
+        page: '?page=next&p=initial&limit=100'
+      });
+      expect(nextPage.template.versions).toMatchObject([
+        { tag: 'next-version', createdAt: new Date('Wed, 22 Dec 2021 10:00:00 UTC') }
+      ]);
     });
   });
 });
