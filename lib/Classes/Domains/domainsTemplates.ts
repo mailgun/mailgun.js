@@ -29,11 +29,11 @@ import NavigationThruPages from '../common/NavigationThruPages.js';
 import { IDomainTemplate, IDomainTemplatesClient } from '../../Interfaces/Domains/index.js';
 
 export class DomainTemplateItem implements IDomainTemplate {
-  name : string;
-  description : string;
-  createdAt : Date | '';
-  createdBy : string;
-  id : string;
+  name: string;
+  description: string;
+  createdAt: Date | '';
+  createdBy: string;
+  id: string;
   version?: TemplateVersion;
   versions?: ShortTemplateVersion[];
 
@@ -218,10 +218,9 @@ export default class DomainTemplatesClient
     data: DomainTemplateUpdateVersionData
   ): Promise<MutateDomainTemplateVersionResult> {
     return this.request.putWithFD(urljoin(this.baseRoute, domain, '/templates/', templateName, '/versions/', tag), data)
-      .then(
-        // eslint-disable-next-line max-len
-        (res: MutateDomainTemplateVersionAPIResponse) => this.parseMutateTemplateVersionResponse(res)
-      );
+      .then((
+        res: MutateDomainTemplateVersionAPIResponse
+      ) => this.parseMutateTemplateVersionResponse(res));
   }
 
   destroyVersion(
@@ -230,7 +229,8 @@ export default class DomainTemplatesClient
     tag: string
   ): Promise<MutateDomainTemplateVersionResult> {
     return this.request.delete(urljoin(this.baseRoute, domain, '/templates/', templateName, '/versions/', tag))
-      // eslint-disable-next-line max-len
-      .then((res: MutateDomainTemplateVersionAPIResponse) => this.parseMutateTemplateVersionResponse(res));
+      .then((
+        res: MutateDomainTemplateVersionAPIResponse
+      ) => this.parseMutateTemplateVersionResponse(res));
   }
 }

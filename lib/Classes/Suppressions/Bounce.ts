@@ -7,7 +7,6 @@ export default class Bounce extends Suppression implements IBounce {
   address: string;
   code: number;
   error: string;
-  /* eslint-disable camelcase */
   created_at: Date;
 
   constructor(data: BounceData) {
