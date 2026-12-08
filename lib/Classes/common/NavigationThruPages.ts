@@ -68,7 +68,7 @@ export default abstract class NavigationThruPages <T> {
     }, {}) as unknown as ParsedPagesList;
   }
 
-  private updateUrlAndQuery(clientUrl: string, query?: QueryWithPage): UpdatedUrlAndQuery {
+  protected updateUrlAndQuery(clientUrl: string, query?: QueryWithPage): UpdatedUrlAndQuery {
     let url = clientUrl;
     const queryCopy = { ...query };
     if (queryCopy.page) {
