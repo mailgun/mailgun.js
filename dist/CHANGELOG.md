@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [14.1.2](https://github.com/mailgun/mailgun.js/compare/v14.1.1...v14.1.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* Accept arrays of Blob attachments ([247a5e8](https://github.com/mailgun/mailgun.js/commits/247a5e8e2504b0890998436d0ddeaa69ab1852b9))
+* BounceClassificationClient drops include_subaccounts from request ([3673316](https://github.com/mailgun/mailgun.js/commits/367331697ceb7dc449ab13735818e8c1b4151cdd))
+* Keep HTTP response headers on APIError ([56115a0](https://github.com/mailgun/mailgun.js/commits/56115a06247f24367055418504c9f91f356863b0))
+* URL-encode email in addSandboxAuthorizedRecipient request ([ffc3214](https://github.com/mailgun/mailgun.js/commits/ffc321416e872de62631d6fbd8a43f0ab0aa1c70))
+
+
+### Other changes
+
+* Add regression test for URL-encoded sandbox recipient email ([ed142ab](https://github.com/mailgun/mailgun.js/commits/ed142abc8174b94d3f00f0989dfa62b021863448))
+* Assert include_subaccounts is preserved in request body ([45c6d27](https://github.com/mailgun/mailgun.js/commits/45c6d278550ae4b8882b16083297eac83cebe396))
+* Update eslint and configuration ([6c160b2](https://github.com/mailgun/mailgun.js/commits/6c160b28af9978953f2cba49f2cbca251efaaeb1))
+* Update glob ([23d37e6](https://github.com/mailgun/mailgun.js/commits/23d37e604a7b2f0133ded31939d66f1672b4eee1))
+
 ### [14.1.1](https://github.com/mailgun/mailgun.js/compare/v14.1.0...v14.1.1) (2026-11-02)
 
 

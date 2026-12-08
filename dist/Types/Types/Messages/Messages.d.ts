@@ -18,7 +18,8 @@ export type CustomFile = {
     [key: string]: unknown;
 };
 export type MessageAttachment = CustomFile | CustomFile[] | File | File[] | string | CustomFileData | CustomFileData[];
-export type FormDataInputValue = MimeMessage | CustomFileData | string | string[] | boolean | MessageAttachment | undefined | number | JsonObject;
+export type FormDataInputValue = MimeMessage | CustomFileData | string | string[] | boolean | MessageAttachment | undefined | number | // doc says it should be auto-converted https://developer.mozilla.org/en-US/docs/Web/API/FormData/append |
+JsonObject;
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonArray = Json[];
 export type JsonObject = {
@@ -40,8 +41,8 @@ export type MailgunMessageContent = AtLeastOneKeyPresent<{
      */
     message?: MimeMessage;
     /**
-    * Name of a template stored via [template API](https://documentation.mailgun.com/en/latest/api-templates.html#api-templates). See [Templates](https://documentation.mailgun.com/en/latest/user_manual.html#templating) for more information
-    */
+     * Name of a template stored via [template API](https://documentation.mailgun.com/en/latest/api-templates.html#api-templates). See [Templates](https://documentation.mailgun.com/en/latest/user_manual.html#templating) for more information
+     */
     template?: string;
 }>;
 export type MailgunMessageData = MailgunMessageContent & {

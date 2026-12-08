@@ -19,8 +19,8 @@ export type BounceClassificationQueryData = {
     dimensions?: BounceClassificationQueryDimensions[];
     metrics?: BounceClassificationQueryMetrics[];
     filter?: BounceClassificationQueryFilter;
-    'include_subaccounts'?: boolean;
-    'pagination': {
+    include_subaccounts?: boolean;
+    pagination: {
         sort?: string;
         skip?: number;
         limit?: number;
