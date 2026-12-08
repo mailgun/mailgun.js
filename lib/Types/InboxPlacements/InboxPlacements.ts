@@ -9,9 +9,9 @@ export type InboxPlacementsData = {
     [propName: string]: string;
   }
   seed_list?: string;
-}
+};
 
-export type InboxPlacementsTestResult= {
+export type InboxPlacementsTestResult = {
   result_id: string;
   links: {
     results: string;
@@ -22,4 +22,4 @@ export type InboxPlacementsTestResult= {
 export type InboxPlacementsTestResultAPIResponse = {
   body: InboxPlacementsTestResult;
   status: number;
-}
+};

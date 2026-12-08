@@ -6,7 +6,7 @@ export type DomainsQuery = {
     skip?: number;
     state?: 'active' | 'unverified' | 'disabled';
     sort?: 'name:asc' | 'name: desc'
-    authority? : string;
+    authority?: string;
     search?: string;
 }
 
@@ -70,7 +70,7 @@ export type DomainData = {
     mailfrom_host?: string;
 }
 
-export interface DomainsListItem extends DomainData{
+export interface DomainsListItem extends DomainData {
     receiving_dns_records: null;
     sending_dns_records: null;
 }

@@ -7,10 +7,10 @@
 export type AtLeastOneKeyPresent<
   Object_,
   Keys extends keyof Object_ = keyof Object_
-> = Pick<Object_, Exclude<keyof Object_, Keys>> &
-  {
-    [K in Keys]-?: Required<Pick<Object_, K>> &
-      Partial<Pick<Object_, Exclude<Keys, K>>>;
+> = Pick<Object_, Exclude<keyof Object_, Keys>>
+  & {
+    [K in Keys]-?: Required<Pick<Object_, K>>
+    & Partial<Pick<Object_, Exclude<Keys, K>>>;
   }[Keys];
 
 export type MimeMessage = string | Blob | Buffer | NodeJS.ReadableStream;
@@ -19,30 +19,28 @@ export type CustomFileData = string | Blob | File | Buffer | NodeJS.ReadableStre
 export type CustomFile = {
   data: CustomFileData;
   filename?: string;
-  contentType? : string;
+  contentType?: string;
   knownLength?: number;
   [key: string]: unknown;
-}
+};
 
-export type MessageAttachment =
-  CustomFile
-  | CustomFile[]
-  | File
-  | File[]
-  | string
-  | CustomFileData
-  | CustomFileData[]
+export type MessageAttachment = CustomFile |
+  CustomFile[] |
+  File |
+  File[] |
+  string |
+  CustomFileData |
+  CustomFileData[];
 
-export type FormDataInputValue =
-  MimeMessage
-  | CustomFileData
-  | string
-  | string[]
-  | boolean
-  | MessageAttachment
-  | undefined
-  | number // doc says it should be auto-converted https://developer.mozilla.org/en-US/docs/Web/API/FormData/append
-  | JsonObject
+export type FormDataInputValue = MimeMessage |
+  CustomFileData |
+  string |
+  string[] |
+  boolean |
+  MessageAttachment |
+  undefined |
+  number | // doc says it should be auto-converted https://developer.mozilla.org/en-US/docs/Web/API/FormData/append |
+  JsonObject;
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonArray = Json[];
@@ -51,23 +49,23 @@ export type JsonComposite = JsonArray | JsonObject;
 export type Json = JsonPrimitive | JsonComposite;
 
 export type MailgunMessageContent = AtLeastOneKeyPresent<{
-    /**
-     * Body of the message. (text version)
-     */
-    text?: string;
+  /**
+   * Body of the message. (text version)
+   */
+  text?: string;
 
-    /**
-     * Body of the message. (HTML version)
-     */
-    html?: string;
-    /**
-     * Body of the message. (MIME version)
-     */
-    message?: MimeMessage;
-     /**
-     * Name of a template stored via [template API](https://documentation.mailgun.com/en/latest/api-templates.html#api-templates). See [Templates](https://documentation.mailgun.com/en/latest/user_manual.html#templating) for more information
-     */
-    template?: string;
+  /**
+   * Body of the message. (HTML version)
+   */
+  html?: string;
+  /**
+   * Body of the message. (MIME version)
+   */
+  message?: MimeMessage;
+  /**
+   * Name of a template stored via [template API](https://documentation.mailgun.com/en/latest/api-templates.html#api-templates). See [Templates](https://documentation.mailgun.com/en/latest/user_manual.html#templating) for more information
+   */
+  template?: string;
 }>;
 
 export type MailgunMessageData = MailgunMessageContent & {

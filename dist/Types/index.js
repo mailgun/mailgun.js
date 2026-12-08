@@ -196,7 +196,7 @@ var urljoin = /*@__PURE__*/getDefaultExportFromCjs(urlJoinExports);
 var APIError = /** @class */ (function (_super) {
     __extends(APIError, _super);
     function APIError(_a) {
-        var status = _a.status, statusText = _a.statusText, message = _a.message, _b = _a.body, body = _b === void 0 ? {} : _b;
+        var status = _a.status, statusText = _a.statusText, message = _a.message, _b = _a.body, body = _b === void 0 ? {} : _b, headers = _a.headers;
         var _this = this;
         var bodyMessage = '';
         var error = '';
@@ -213,6 +213,7 @@ var APIError = /** @class */ (function (_super) {
         _this.message = message || error || statusText || '';
         _this.details = bodyMessage;
         _this.type = 'MailgunAPIError';
+        _this.headers = headers;
         return _this;
     }
     APIError.isApiError = function (err) {
@@ -440,7 +441,7 @@ var FormDataBuilder = /** @class */ (function () {
             || this.attachmentsHandler.isStream(value)
             || (Array.isArray(value) && value.every(function (item) { return _this.attachmentsHandler.isCustomFile(item)
                 || (typeof File !== 'undefined' && item instanceof File)
-                || (typeof Blob !== 'undefined' && value instanceof Blob)
+                || (typeof Blob !== 'undefined' && item instanceof Blob)
                 || _this.attachmentsHandler.isBuffer(item)
                 || _this.attachmentsHandler.isStream(item); })));
     };
@@ -6759,16 +6760,16 @@ var AxiosProvider = /** @class */ (function () {
         this.headers.delete(SubaccountsClient.SUBACCOUNT_HEADER);
     };
     AxiosProvider.prototype.makeRequest = function (url, method, data, config) {
-        var _a, _b, _c;
+        var _a, _b, _c, _d;
         return __awaiter(this, void 0, void 0, function () {
             var response, requestHeaders, reqObject, err_1, errorResponse, res;
-            return __generator(this, function (_d) {
-                switch (_d.label) {
+            return __generator(this, function (_e) {
+                switch (_e.label) {
                     case 0:
                         requestHeaders = this.addRequestLevelHeaders(config);
-                        _d.label = 1;
+                        _e.label = 1;
                     case 1:
-                        _d.trys.push([1, 3, , 4]);
+                        _e.trys.push([1, 3, , 4]);
                         reqObject = __assign(__assign({ method: method.toLocaleUpperCase(), timeout: this.timeout, url: url, headers: requestHeaders }, data), { maxBodyLength: this.maxBodyLength, proxy: this.proxy });
                         if (this.useFetch) {
                             reqObject.adapter = 'fetch';
@@ -6784,19 +6785,20 @@ var AxiosProvider = /** @class */ (function () {
                         }
                         return [4 /*yield*/, axios.request(reqObject)];
                     case 2:
-                        response = _d.sent();
+                        response = _e.sent();
                         return [3 /*break*/, 4];
                     case 3:
-                        err_1 = _d.sent();
+                        err_1 = _e.sent();
                         errorResponse = err_1;
                         throw new APIError({
                             status: ((_a = errorResponse === null || errorResponse === void 0 ? void 0 : errorResponse.response) === null || _a === void 0 ? void 0 : _a.status) || 400,
                             statusText: ((_b = errorResponse === null || errorResponse === void 0 ? void 0 : errorResponse.response) === null || _b === void 0 ? void 0 : _b.statusText) || errorResponse.code,
-                            body: ((_c = errorResponse === null || errorResponse === void 0 ? void 0 : errorResponse.response) === null || _c === void 0 ? void 0 : _c.data) || errorResponse.message
+                            body: ((_c = errorResponse === null || errorResponse === void 0 ? void 0 : errorResponse.response) === null || _c === void 0 ? void 0 : _c.data) || errorResponse.message,
+                            headers: (_d = errorResponse === null || errorResponse === void 0 ? void 0 : errorResponse.response) === null || _d === void 0 ? void 0 : _d.headers
                         });
                     case 4: return [4 /*yield*/, this.getResponseBody(response)];
                     case 5:
-                        res = _d.sent();
+                        res = _e.sent();
                         return [2 /*return*/, res];
                 }
             });
@@ -8669,14 +8671,11 @@ var DomainTemplatesClient = /** @class */ (function (_super) {
     DomainTemplatesClient.prototype.updateVersion = function (domain, templateName, tag, data) {
         var _this = this;
         return this.request.putWithFD(urljoin(this.baseRoute, domain, '/templates/', templateName, '/versions/', tag), data)
-            .then(
-        // eslint-disable-next-line max-len
-        function (res) { return _this.parseMutateTemplateVersionResponse(res); });
+            .then(function (res) { return _this.parseMutateTemplateVersionResponse(res); });
     };
     DomainTemplatesClient.prototype.destroyVersion = function (domain, templateName, tag) {
         var _this = this;
         return this.request.delete(urljoin(this.baseRoute, domain, '/templates/', templateName, '/versions/', tag))
-            // eslint-disable-next-line max-len
             .then(function (res) { return _this.parseMutateTemplateVersionResponse(res); });
     };
     return DomainTemplatesClient;
@@ -9692,7 +9691,7 @@ var BounceClassificationClient = /** @class */ (function () {
         return formattedDate;
     };
     BounceClassificationClient.prototype.parseQuery = function (queryData) {
-        var res = __assign(__assign({}, queryData), { start: undefined, end: undefined, include_subaccounts: undefined });
+        var res = __assign(__assign({}, queryData), { start: undefined, end: undefined });
         if (queryData.start) {
             res.start = this.prepareDate(queryData.start);
         }
@@ -9917,7 +9916,7 @@ var AccountManagementClient = /** @class */ (function () {
             var response;
             return __generator(this, function (_a) {
                 switch (_a.label) {
-                    case 0: return [4 /*yield*/, this.request.post("/v5/sandbox/auth_recipients?email=".concat(email), {})];
+                    case 0: return [4 /*yield*/, this.request.post("/v5/sandbox/auth_recipients?email=".concat(encodeURIComponent(email)), {})];
                     case 1:
                         response = _a.sent();
                         return [2 /*return*/, __assign({ status: response.status }, response.body)];

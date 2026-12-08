@@ -33,7 +33,7 @@ import { IPAddressQuery, IpPoolQuery } from './IP.js';
 
 export type OnCallEmptyHeaders = {
   [key: string]: undefined;
-}
+};
 
 type HeaderValue = string | string[] | number | boolean | null;
 type CommonRequestHeadersList = 'Accept' | 'Content-Length' | 'User-Agent' | 'Content-Encoding' | 'Authorization';
@@ -46,22 +46,21 @@ export type RequestHeaders = Partial<{
 }
   & {
     'Content-Type': ContentType
-  }>
+  }>;
 
 export type RequestOptions = MailgunClientOptions & {
   headers?: RequestHeaders;
   timeout?: number;
-}
+};
 
 export type OnCallRequestOptions = {
   timeout?: number;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   query?: any;
   [key: string]: unknown | undefined;
-}
+};
 
-export type GetQueryTypes =
-  IPsListQuery |
+export type GetQueryTypes = IPsListQuery |
   RoutesListQuery |
   SubaccountsQuery |
   WebhooksQuery |
@@ -77,7 +76,7 @@ export type GetQueryTypes =
   EmailQuery|
   APIKeysQuery |
 { searchParams?: Array<Array<string>> } |
-  ValidationQuery
+  ValidationQuery;
 
 export type DeleteQueryTypes = DeletedDomainKeysQuery | IPAddressQuery | IpPoolQuery;
 
@@ -92,7 +91,7 @@ export type PutDataTypes = SeedsListsUpdatingData |
   object |
   FormDataInput |
   ConnectionSettings |
-  TagsUpdateData
+  TagsUpdateData;
 
 export type DeleteDataTypes = IpPoolDeleteData | TagDeleteData;
 
@@ -116,7 +115,7 @@ export type PutOptionsType = { query?: PutQueryTypes };
 
 export type CommandQuery = {
   query?: PutQueryTypes | DeleteQueryTypes;
-}
+};
 
 export type onCallReqConfig = {
   isFormURLEncoded?: boolean
@@ -124,4 +123,4 @@ export type onCallReqConfig = {
   isApplicationJSON?: boolean;
   dataSize?: number;
   isStorageAPI?: boolean;
-}
+};

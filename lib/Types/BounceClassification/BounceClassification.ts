@@ -10,10 +10,9 @@ export type BounceClassificationQueryDimensions = 'entity-name'|
   'criticality'|
   'severity'|
   'category'|
-  'timestamp'
+  'timestamp';
 
-export type BounceClassificationQueryMetrics =
-  'critical_bounce_count'|
+export type BounceClassificationQueryMetrics = 'critical_bounce_count'|
   'non_critical_bounce_count'|
   'critical_delay_count'|
   'non_critical_delay_count'|
@@ -22,53 +21,53 @@ export type BounceClassificationQueryMetrics =
   'critical_bounce_rate'|
   'non_critical_bounce_rate'|
   'critical_delay_rate'|
-  'non_critical_delay_rate'
+  'non_critical_delay_rate';
 
-export type BounceClassificationQueryFilterAttribute = 'entity-name'
-| 'domain.name'
-| 'envelope.sending-ip'
-| 'account.name'
-| 'envelope.i-ip-pool-name'
-| 'tags'
-| 'tag'
-| 'recipient-domain'
-| 'group-id'
-| 'criticality'
-| 'severity'
-| 'category';
+export type BounceClassificationQueryFilterAttribute = 'entity-name' |
+  'domain.name' |
+  'envelope.sending-ip' |
+  'account.name' |
+  'envelope.i-ip-pool-name' |
+  'tags' |
+  'tag' |
+  'recipient-domain' |
+  'group-id' |
+  'criticality' |
+  'severity' |
+  'category';
 
 export type BounceClassificationQueryFilter = {
-    AND: {
-        attribute: BounceClassificationQueryFilterAttribute;
-        comparator: string;
-        values: {
-          label: string;
-          value: string;
-        }[];
-    }[]
-}
+  AND: {
+    attribute: BounceClassificationQueryFilterAttribute;
+    comparator: string;
+    values: {
+      label: string;
+      value: string;
+    }[];
+  }[]
+};
 
 export type BounceClassificationQueryData = {
-    start?: Date;
-    end?: Date;
-    resolution?: 'hour'| 'day',
-    duration?: string; // A duration in the format of '48h' '60m' '30s'.
-    dimensions?: BounceClassificationQueryDimensions[];
-    metrics?: BounceClassificationQueryMetrics[];
-    filter?: BounceClassificationQueryFilter;
-    'include_subaccounts'?: boolean;
-    'pagination': {
-      // Colon-separated value indicating column name and sort direction e.g. 'entity-name:asc'.
-      sort?: string;
-      skip?: number;
-      limit?: number
-    }
+  start?: Date;
+  end?: Date;
+  resolution?: 'hour'| 'day',
+  duration?: string; // A duration in the format of '48h' '60m' '30s'.
+  dimensions?: BounceClassificationQueryDimensions[];
+  metrics?: BounceClassificationQueryMetrics[];
+  filter?: BounceClassificationQueryFilter;
+  include_subaccounts?: boolean;
+  pagination: {
+    // Colon-separated value indicating column name and sort direction e.g. 'entity-name:asc'.
+    sort?: string;
+    skip?: number;
+    limit?: number
+  }
 };
 
 export type BounceClassificationAPIQuery = Omit<BounceClassificationQueryData, 'start' | 'end'> & {
-    start?: string;
-    end?: string;
-}
+  start?: string;
+  end?: string;
+};
 
 export type BounceClassificationResultItem = {
   'account.id': string | null;
@@ -92,7 +91,7 @@ export type BounceClassificationResultItem = {
   metrics: {
     [K in BounceClassificationQueryMetrics]: number
   }
-}
+};
 
 export type BounceClassificationResult = {
   start: Date;
@@ -107,9 +106,9 @@ export type BounceClassificationResult = {
     total: number;
   };
   items: BounceClassificationResultItem[];
-}
+};
 
 export type BounceClassificationAPIResponse = Omit<BounceClassificationResult, 'start' | 'end'> & {
   start: string;
   end: string;
-}
+};
