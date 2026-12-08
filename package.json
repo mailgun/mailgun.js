@@ -115,7 +115,7 @@
     "puppeteer": "^25.10.0",
     "rollup": "^4.34.5",
     "standard-version": "^9.3.1",
-    "ts-jest": "^29.2.5",
+    "ts-jest": "^29.4.15",
     "ts-loader": "^9.5.1",
     "typedoc": "^0.24.0",
     "typedoc-plugin-markdown": "^3.15.3",
@@ -126,6 +126,18 @@
     "node": ">=18.0.0"
   },
   "overrides": {
+    "@jest/reporters": {
+      "glob": "^14.0.6"
+    },
+    "jest-config": {
+      "glob": "^14.0.6"
+    },
+    "jest-runtime": {
+      "glob": "^14.0.6"
+    },
+    "test-exclude": {
+      "glob": "^14.0.6"
+    },
     "js-yaml": "^4.3.2"
   },
   "contributors": [
