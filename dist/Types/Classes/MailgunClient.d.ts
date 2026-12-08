@@ -1,6 +1,6 @@
 import Request from './common/Request.js';
 import { MailgunClientOptions, InputFormData } from '../Types/index.js';
-import { IDomainsClient, IWebHooksClient, IMailgunClient, IMailingListsClient, IEventClient, IStatsClient, ISuppressionClient, IMessagesClient, IRoutesClient, IValidationClient, IIPsClient, IIPPoolsClient, ISubaccountsClient, IInboxPlacementsClient, IMetricsClient, IDKIMManagementClient, ILogsClient, IBounceClassificationClient, ITagsClient, ICustomMessageLimitClient, IAccountManagementClient, IAPIKeysClient, IUsersClient } from '../Interfaces/index.js';
+import { IDomainsClient, IWebHooksClient, IMailgunClient, IMailingListsClient, IEventClient, IStatsClient, ISuppressionClient, IMessagesClient, IRoutesClient, IValidationClient, IIPsClient, IIPPoolsClient, ISubaccountsClient, IInboxPlacementsClient, IMetricsClient, IDKIMManagementClient, ILogsClient, IBounceClassificationClient, ITagsClient, ICustomMessageLimitClient, IAccountManagementClient, IAPIKeysClient, IUsersClient, IAccountTemplatesClient } from '../Interfaces/index.js';
 export default class MailgunClient implements IMailgunClient {
     request: Request;
     domains: IDomainsClient;
@@ -25,6 +25,7 @@ export default class MailgunClient implements IMailgunClient {
     accountManagement: IAccountManagementClient;
     apiKeys: IAPIKeysClient;
     users: IUsersClient;
+    accountTemplates: IAccountTemplatesClient;
     constructor(options: MailgunClientOptions, formData: InputFormData);
     setSubaccount(subaccountId: string): void;
     resetSubaccount(): void;

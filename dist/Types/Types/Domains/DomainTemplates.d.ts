@@ -1,49 +1,24 @@
 import { YesNo } from '../../Enums/index.js';
 import { IDomainTemplate } from '../../Interfaces/Domains/index.js';
 import { PagesList, ParsedPagesList } from '../Common/index.js';
-export type DomainTemplateAllowedHeaders = {
-    From?: string;
-    'Reply-To'?: string;
-    Subject?: string;
-};
-export type DomainTemplateData = {
-    name: string;
-    description: string;
-    template: string;
-    tag?: string;
+import { CreateTemplateAPIResponse, CreateTemplateResult, ListTemplatesResult, TemplateAllowedHeaders, TemplateData, TemplatesListQuery, TemplateUpdateData, TemplateVersionData } from '../Common/Templates.js';
+export type DomainTemplateAllowedHeaders = TemplateAllowedHeaders;
+export type DomainTemplateData = TemplateData & {
     engine?: string;
-    comment?: string;
-    createdBy?: string;
     headers?: DomainTemplateAllowedHeaders;
 };
-export type DomainTemplateVersionData = {
-    template: string;
-    tag: string;
+export type DomainTemplateVersionData = TemplateVersionData & {
     engine?: string;
-    comment?: string;
-    active?: YesNo;
     headers?: DomainTemplateAllowedHeaders;
 };
-export type DomainTemplateUpdateData = {
-    description: string;
-};
+export type DomainTemplateUpdateData = TemplateUpdateData;
 export type DomainTemplateUpdateVersionData = {
     template?: string;
     comment?: string;
     active?: YesNo;
     headers?: DomainTemplateAllowedHeaders;
 };
-export type DomainTemplatesQuery = {
-    /** 'page' (optionally 'p') params from previous response's 'paging' object.
-     * Value must be stringified as query params. Ex: '?page=first','?page=next&p=name-of-last-item'
-     .... */
-    page?: `?${string}`;
-    /** Number of records to retrieve. Default value is 10. */
-    limit?: number;
-};
-export type TemplateQuery = {
-    active: YesNo;
-};
+export type DomainTemplatesQuery = TemplatesListQuery;
 export type ShortTemplateVersion = {
     tag: string;
     engine: string;
@@ -57,13 +32,7 @@ export type TemplateVersion = ShortTemplateVersion & {
     template: string;
     headers?: DomainTemplateAllowedHeaders;
 };
-export type CreateDomainTemplateAPIResponse = {
-    status: number;
-    body: {
-        message: string;
-        template: IDomainTemplate;
-    };
-};
+export type CreateDomainTemplateAPIResponse = CreateTemplateAPIResponse<IDomainTemplate>;
 export type ListDomainTemplatesAPIResponse = {
     status: number;
     body: {
@@ -76,11 +45,7 @@ export type ListDomainTemplatesAPIResponse = {
         };
     };
 };
-export type ListDomainTemplatesResult = {
-    items: IDomainTemplate[];
-    pages: ParsedPagesList;
-    status: number;
-};
+export type ListDomainTemplatesResult = ListTemplatesResult<IDomainTemplate>;
 export type GetDomainTemplateAPIResponse = {
     status: number;
     body: {
@@ -118,11 +83,7 @@ export type CreateDomainTemplateVersionAPIResponse = {
         template: IDomainTemplate;
     };
 };
-export type CreateDomainTemplateVersionResult = {
-    status: number;
-    message: string;
-    template: IDomainTemplate;
-};
+export type CreateDomainTemplateVersionResult = CreateTemplateResult<IDomainTemplate>;
 export type MutateDomainTemplateVersionAPIResponse = {
     status: number;
     body: {

@@ -40,6 +40,18 @@ var __assign = function() {
     return __assign.apply(this, arguments);
 };
 
+function __rest(s, e) {
+    var t = {};
+    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+        t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+}
+
 function __awaiter(thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -6943,7 +6955,8 @@ var Request = /** @class */ (function () {
     };
     Request.prototype.put = function (url, data, queryObject) {
         var isTagsUpdateData = data && 'tag' in data;
-        return this.command('put', url, data, { isApplicationJSON: isTagsUpdateData }, queryObject);
+        var isAccountTemplateCopyData = data && 'requests' in data;
+        return this.command('put', url, data, { isApplicationJSON: isTagsUpdateData || isAccountTemplateCopyData }, queryObject);
     };
     return Request;
 }());
@@ -10138,6 +10151,323 @@ var UsersClient = /** @class */ (function () {
     return UsersClient;
 }());
 
+var AccountTemplatesClient = /** @class */ (function (_super) {
+    __extends(AccountTemplatesClient, _super);
+    function AccountTemplatesClient(request) {
+        var _this = _super.call(this, request) || this;
+        _this.request = request;
+        _this.baseRoute = '/v4/templates';
+        return _this;
+    }
+    AccountTemplatesClient.prototype.createTemplateObject = function (data) {
+        var _this = this;
+        return __assign(__assign({}, data), { createdAt: data.createdAt ? new Date(data.createdAt) : undefined, version: data.version ? this.createVersionObject(data.version) : undefined, versions: data.versions ? data.versions.map(function (version) { return _this.createVersionObject(version); }) : undefined });
+    };
+    AccountTemplatesClient.prototype.createVersionObject = function (data) {
+        return __assign(__assign({}, data), { createdAt: data.createdAt ? new Date(data.createdAt) : undefined });
+    };
+    AccountTemplatesClient.prototype.parseCreationVersionResponse = function (data) {
+        var result = {};
+        result.status = data.status;
+        result.message = data.body.message;
+        if (data.body && data.body.template) {
+            result.template = this.createTemplateObject(data.body.template);
+        }
+        return result;
+    };
+    AccountTemplatesClient.prototype.parseTemplateVersionResponse = function (data) {
+        var _a, _b, _c, _d;
+        var result = {};
+        result.status = data.status;
+        result.message = data.body.message;
+        if (data.body.template) {
+            result.template = {
+                name: (_b = (_a = data.body) === null || _a === void 0 ? void 0 : _a.template) === null || _b === void 0 ? void 0 : _b.name,
+                version: (_d = (_c = data.body) === null || _c === void 0 ? void 0 : _c.template) === null || _d === void 0 ? void 0 : _d.version
+            };
+        }
+        return result;
+    };
+    AccountTemplatesClient.prototype.parseList = function (response) {
+        var _this = this;
+        var data = {};
+        data.items = response.body.items.map(function (templateData) { return _this.createTemplateObject(templateData); });
+        data.pages = this.parsePageLinks(response, '?', 'p');
+        data.status = response.status;
+        return data;
+    };
+    AccountTemplatesClient.prototype.parseListTemplateVersions = function (response) {
+        var data = {};
+        data.template = this.createTemplateObject(response.body.template);
+        data.pages = this.parsePageLinks(response, '?', 'p');
+        return data;
+    };
+    AccountTemplatesClient.prototype.prepareData = function (data) {
+        var headers = data.headers, templateData = __rest(data, ["headers"]);
+        var updatedData = __assign({}, templateData);
+        if (headers) {
+            updatedData.headers = JSON.stringify(headers);
+        }
+        return updatedData;
+    };
+    /* Returns a list of account-level templates. */
+    AccountTemplatesClient.prototype.list = function (query) {
+        return __awaiter(this, void 0, void 0, function () {
+            var updatedQuery;
+            return __generator(this, function (_a) {
+                updatedQuery = __assign({}, query);
+                if (!(updatedQuery === null || updatedQuery === void 0 ? void 0 : updatedQuery.page)) {
+                    // api returns 404 if page is not provided, so we default to first page
+                    updatedQuery.page = '?page=first';
+                }
+                return [2 /*return*/, this.requestListWithPages(this.baseRoute, updatedQuery)];
+            });
+        });
+    };
+    /** Get an account-level template */
+    AccountTemplatesClient.prototype.get = function (templateName, query) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.request.get(urljoin(this.baseRoute, templateName), query)];
+                    case 1:
+                        res = _a.sent();
+                        return [2 /*return*/, this.createTemplateObject(res.body.template)];
+                }
+            });
+        });
+    };
+    /** Store a new account-level template that is available across all domains for the account. */
+    AccountTemplatesClient.prototype.create = function (data) {
+        var _a;
+        return __awaiter(this, void 0, void 0, function () {
+            var preparedData, res;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        preparedData = this.prepareData(data);
+                        return [4 /*yield*/, this.request.postWithFD(this.baseRoute, preparedData)];
+                    case 1:
+                        res = _b.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                template: this.createTemplateObject(res.body.template)
+                            }];
+                }
+            });
+        });
+    };
+    /** Update the description of an account-level template. */
+    AccountTemplatesClient.prototype.update = function (templateName, data) {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, this.request.putWithFD(urljoin(this.baseRoute, templateName), data)];
+                    case 1:
+                        res = _c.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                template: (_b = res.body) === null || _b === void 0 ? void 0 : _b.template
+                            }];
+                }
+            });
+        });
+    };
+    /** Delete the account-level template specified in the url */
+    AccountTemplatesClient.prototype.destroy = function (templateName) {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, this.request.delete(urljoin(this.baseRoute, templateName))];
+                    case 1:
+                        res = _c.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                template: (_b = res.body) === null || _b === void 0 ? void 0 : _b.template
+                            }];
+                }
+            });
+        });
+    };
+    /** Delete all account-level templates */
+    AccountTemplatesClient.prototype.destroyAll = function () {
+        var _a;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.request.delete(this.baseRoute)];
+                    case 1:
+                        res = _b.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message
+                            }];
+                }
+            });
+        });
+    };
+    /** Returns a paginated list of versions for an account-level template. */
+    AccountTemplatesClient.prototype.listVersions = function (templateName, query) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.request.get(urljoin(this.baseRoute, templateName, '/versions'), query)];
+                    case 1:
+                        res = _a.sent();
+                        return [2 /*return*/, this.parseListTemplateVersions(res)];
+                }
+            });
+        });
+    };
+    /** Retrieve the information and content of the specified version of an account-level template. */
+    AccountTemplatesClient.prototype.getVersion = function (templateName, versionName) {
+        var _a;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.request.get(urljoin(this.baseRoute, templateName, '/versions/', versionName))];
+                    case 1:
+                        res = _b.sent();
+                        return [2 /*return*/, {
+                                template: this.createTemplateObject((_a = res === null || res === void 0 ? void 0 : res.body) === null || _a === void 0 ? void 0 : _a.template)
+                            }];
+                }
+            });
+        });
+    };
+    /**
+     * Adds a new version to an account-level template.
+     * If the template doesn't contain any other versions, the first version becomes active.
+    */
+    AccountTemplatesClient.prototype.createVersion = function (templateName, versionData) {
+        return __awaiter(this, void 0, void 0, function () {
+            var preparedData, res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        preparedData = this.prepareData(versionData);
+                        return [4 /*yield*/, this.request.postWithFD(urljoin(this.baseRoute, templateName, '/versions'), preparedData)];
+                    case 1:
+                        res = _a.sent();
+                        return [2 /*return*/, this.parseCreationVersionResponse(res)];
+                }
+            });
+        });
+    };
+    /**
+     * Update information or content of the specific version of an account-level template.
+     */
+    AccountTemplatesClient.prototype.updateVersion = function (templateName, versionName, versionData) {
+        return __awaiter(this, void 0, void 0, function () {
+            var preparedData, res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        preparedData = this.prepareData(versionData);
+                        return [4 /*yield*/, this.request.putWithFD(urljoin(this.baseRoute, templateName, '/versions/', versionName), preparedData)];
+                    case 1:
+                        res = _a.sent();
+                        return [2 /*return*/, this.parseTemplateVersionResponse(res)];
+                }
+            });
+        });
+    };
+    /**
+     * Delete a specific version of an account-level template.
+     */
+    AccountTemplatesClient.prototype.destroyVersion = function (templateName, versionName) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.request.delete(urljoin(this.baseRoute, templateName, '/versions/', versionName))];
+                    case 1:
+                        res = _a.sent();
+                        return [2 /*return*/, this.parseTemplateVersionResponse(res)];
+                }
+            });
+        });
+    };
+    /**
+     * Copies an existing template into new templates with the provided names and account IDs.
+     */
+    AccountTemplatesClient.prototype.copyTemplate = function (templateName, copyRequests) {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function () {
+            var data, res;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        data = { requests: copyRequests };
+                        return [4 /*yield*/, this.request.put(urljoin(this.baseRoute, templateName, '/copy'), data)];
+                    case 1:
+                        res = _c.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                failed_copies: res.body.failed_copies,
+                                error: (_b = res.body) === null || _b === void 0 ? void 0 : _b.error
+                            }];
+                }
+            });
+        });
+    };
+    /**
+     * Copies an existing version of an account-level template into a new version with the provided name.
+    */
+    AccountTemplatesClient.prototype.copyTemplateVersion = function (templateName, versionName, newVersionName, query) {
+        var _a;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.request.put(urljoin(this.baseRoute, templateName, '/versions/', versionName, '/copy', newVersionName), {}, { query: query })];
+                    case 1:
+                        res = _b.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                version: this.createVersionObject(res.body.version)
+                            }];
+                }
+            });
+        });
+    };
+    /**
+     * Renames the specified account level template
+    */
+    AccountTemplatesClient.prototype.renameTemplate = function (templateName, newTemplateName) {
+        var _a, _b;
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, this.request.put(urljoin(this.baseRoute, templateName, '/rename', newTemplateName))];
+                    case 1:
+                        res = _c.sent();
+                        return [2 /*return*/, {
+                                status: res.status,
+                                message: (_a = res.body) === null || _a === void 0 ? void 0 : _a.message,
+                                template: (_b = res.body) === null || _b === void 0 ? void 0 : _b.template
+                            }];
+                }
+            });
+        });
+    };
+    return AccountTemplatesClient;
+}(NavigationThruPages));
+
 var MailgunClient = /** @class */ (function () {
     function MailgunClient(options, formData) {
         var config = __assign({}, options);
@@ -10192,6 +10522,7 @@ var MailgunClient = /** @class */ (function () {
         this.accountManagement = new AccountManagementClient(this.request);
         this.apiKeys = new APIKeysClient(this.request);
         this.users = new UsersClient(this.request);
+        this.accountTemplates = new AccountTemplatesClient(this.request);
     }
     MailgunClient.prototype.setSubaccount = function (subaccountId) {
         var _a;

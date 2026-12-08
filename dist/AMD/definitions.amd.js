@@ -1,4 +1,4 @@
-// mailgun.js v14.1.1 Copyright (c) 2026 Mailgun and contributors
+// mailgun.js v14.1.2 Copyright (c) 2026 Mailgun and contributors
 define(['exports'], (function (exports) { 'use strict';
 
     var Resolution;

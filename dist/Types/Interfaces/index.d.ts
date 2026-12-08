@@ -22,3 +22,4 @@ export * from './CustomMessageLimit/ICustomMessageLimitClient.js';
 export * from './AccountManagement/IAccountManagementClient.js';
 export * from './APIKeys/index.js';
 export * from './Users/IUsersClient.js';
+export * from './AccountTemplates/IAccountTemplatesClient.js';

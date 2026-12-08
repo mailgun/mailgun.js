@@ -21,6 +21,7 @@ import { ICustomMessageLimitClient } from '../CustomMessageLimit/ICustomMessageL
 import { IAccountManagementClient } from '../AccountManagement/IAccountManagementClient.js';
 import { IAPIKeysClient } from '../APIKeys/IAPIKeysClient.js';
 import { IUsersClient } from '../Users/IUsersClient.js';
+import { IAccountTemplatesClient } from '../AccountTemplates/IAccountTemplatesClient.js';
 export interface IMailgunClient {
     request: Request;
     domains: IDomainsClient;
@@ -47,4 +48,5 @@ export interface IMailgunClient {
     accountManagement: IAccountManagementClient;
     apiKeys: IAPIKeysClient;
     users: IUsersClient;
+    accountTemplates: IAccountTemplatesClient;
 }
