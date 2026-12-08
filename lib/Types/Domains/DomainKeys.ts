@@ -54,7 +54,7 @@ export type DomainKeysListAllApi = {
   }
 };
 
-export type DeletedDomainKeysQuery= {
+export type DeletedDomainKeysQuery = {
   'signing_domain': string;
   selector: string;
 }

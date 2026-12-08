@@ -11,18 +11,16 @@ import type {
 import { PagesList, ParsedPagesList } from '../Common/index.js';
 import { CustomFile, CustomFileData } from '../Messages/Messages.js';
 
-/* eslint-disable camelcase */
-
 export type SuppressionList = {
   items: (IBounce | IComplaint | IUnsubscribe | IWhiteList)[];
   pages: ParsedPagesList;
   status: number;
-}
+};
 
 export type SuppressionListQuery = {
   limit?: number;
   page?: string;
-}
+};
 
 export type SuppressionDataType = BounceData | ComplaintData | UnsubscribeData | WhiteListData;
 
@@ -32,12 +30,12 @@ export type SuppressionListResponse = {
     paging: PagesList;
   }
   status: number;
-}
+};
 
 export type SuppressionResponse = {
   body: SuppressionDataType;
   status: number;
-}
+};
 
 export type SuppressionDestroyResponse = {
   body: {
@@ -46,21 +44,21 @@ export type SuppressionDestroyResponse = {
     address?: string;
   }
   status: number;
-}
+};
 
 export type SuppressionDestroyResult = {
   message: string;
   value: string;
   address: string;
   status: number;
-}
+};
 
 export type SuppressionDestroyAllResponse = {
   body: {
     message: string;
   }
   status: number;
-}
+};
 
 export type SuppressionCreationData = {
   address: string;
@@ -68,25 +66,25 @@ export type SuppressionCreationData = {
   error?: string;
   domain?: string;
   tag?: string; // works only with FormData usage for one unsubscribe
-  created_at?: string ;
+  created_at?: string;
   tags?: string[];
-}
+};
 
 export type SuppressionCreationResponse = {
   body:{
-    message:string;
+    message: string;
     type?: string;
     value?: string;
   }
   status: number;
-}
+};
 
 export type SuppressionCreationResult = {
-  message:string;
+  message: string;
   type: string;
   value: string;
   status: number;
-}
+};
 
 export type SuppressionUploadData = CustomFileData | CustomFile;
 export type SuppressionUploadDataUpdated = {
