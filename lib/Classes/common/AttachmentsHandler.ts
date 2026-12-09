@@ -3,24 +3,6 @@ import { CustomFile, CustomFileData } from '../../Types/index.js';
 import APIError from './Error.js';
 import { AttachmentInfo, StreamValue } from '../../Types/Common/Attachments.js';
 
-class BlobFromStream {
-  private _stream: Readable;
-  size: number;
-
-  constructor(stream: Readable, size: number) {
-    this._stream = stream;
-    this.size = size;
-  }
-
-  stream() {
-    return this._stream;
-  }
-
-  get [Symbol.toStringTag]() {
-    return 'Blob';
-  }
-}
-
 class AttachmentsHandler {
   private getAttachmentOptions(item: {
     filename?: string;
@@ -130,8 +112,17 @@ class AttachmentsHandler {
     return result;
   }
 
-  public getBlobFromStream(stream: Readable, size: number): BlobFromStream {
-    return new BlobFromStream(stream, size);
+  public getBlobFromStream(stream: Readable, contentType?: string): Promise<Blob> {
+    return new Promise((resolve, reject) => {
+      const chunks: Buffer[] = [];
+      stream.on('data', (chunk: Buffer | string) => {
+        chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+      });
+      stream.on('end', () => {
+        resolve(new Blob(chunks as BlobPart[], contentType ? { type: contentType } : undefined));
+      });
+      stream.on('error', reject);
+    });
   }
 }
 
