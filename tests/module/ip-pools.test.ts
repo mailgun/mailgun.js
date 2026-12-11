@@ -203,6 +203,15 @@ describe('IpPoolsClient', function () {
       const result = await client.unlinkDomainPool('example.com', 'replacement_pool_id');
       expect(result).toMatchObject({ status: 200, message: 'success' });
     });
+
+    it('sends the replacement pool id without double-encoding it', async () => {
+      api.delete('/v3/domains/example.com/pool/ip_pool')
+        .query((query) => query.pool_id === 'pool id/1')
+        .reply(200, { message: 'success' });
+
+      const result = await client.unlinkDomainPool('example.com', 'pool id/1');
+      expect(result).toMatchObject({ status: 200, message: 'success' });
+    });
   });
 
   describe('removeIpFromDomainPool', () => {
@@ -283,6 +292,15 @@ describe('IpPoolsClient', function () {
         message: 'success',
       });
       expect(requestMock.delete).toHaveBeenCalledWith('/v3/domains/example.com/pool/127.0.0.1', undefined, { ip: '127.0.0.2' });
+    });
+
+    it('sends an ipv6 replacement ip without double-encoding it', async () => {
+      api.delete('/v3/domains/example.com/pool/127.0.0.1')
+        .query((query) => query.ip === '2001:db8::2')
+        .reply(200, { message: 'success' });
+
+      const result = await client.removeIpFromDomainPool('example.com', '127.0.0.1' as IPv4Address, '2001:db8::2' as IPv6Address);
+      expect(result).toMatchObject({ status: 200, message: 'success' });
     });
   });
 });
