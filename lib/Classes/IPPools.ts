@@ -193,8 +193,7 @@ export default class IpPoolsClient implements IIPPoolsClient {
     }
 
     const encodedIp = encodeURIComponent(ip);
-    const encodedReplacementIp = replacementIp ? encodeURIComponent(replacementIp) : undefined;
-    const query = encodedReplacementIp ? { ip: encodedReplacementIp } : undefined;
+    const query = replacementIp ? { ip: replacementIp } : undefined;
     const response: IpPoolMessageResponse = await this.request.delete(`/v3/domains/${encodeURIComponent(domain)}/pool/${encodedIp}`, undefined, query);
     return {
       status: response.status,
@@ -222,7 +221,7 @@ export default class IpPoolsClient implements IIPPoolsClient {
     replacementPoolId: string,
   ): Promise<IpPoolMessageResult> {
     const query = replacementPoolId ? {
-      pool_id: encodeURIComponent(replacementPoolId)
+      pool_id: replacementPoolId
     } : undefined;
     const response: IpPoolMessageResponse = await this.request.delete(`/v3/domains/${encodeURIComponent(domain)}/pool/ip_pool`, undefined, query);
     return {
