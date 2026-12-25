@@ -184,6 +184,15 @@ class FormDataBuilder {
 
       if (this.isFormDataPackage(formData)) {
         const fd = formData as NodeFormData;
+        if (typeof Blob !== 'undefined' && objData instanceof Blob) {
+          // form-data package accepts only Buffer, String or Stream values
+          const stream = Readable.from(
+            objData.stream() as unknown as AsyncIterable<Uint8Array>,
+            { objectMode: false }
+          );
+          fd.append(key, stream, { knownLength: objData.size, ...options });
+          return;
+        }
         const data = typeof objData === 'string' ? Buffer.from(objData) : objData;
         fd.append(key, data, options);
         return;

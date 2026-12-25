@@ -32,6 +32,24 @@ describe('FormDataBuilder', function () {
       builder = new FormDataBuilder(getTestFormData({ type: 'package' }), { useFetch: false }); // form-data package can't be used with fetch
     });
 
+    it('sends Blob and File attachments', async () => {
+      const { formData } = await builder.createFormData({
+        attachment: [
+          new Blob(['blob content'], { type: 'text/plain' }),
+          new File(['file content'], 'note.txt', { type: 'text/plain' })
+        ]
+      });
+      const fd = formData as NodeFormData;
+      const expectedLength = fd.getLengthSync();
+      const body = await readFDStream(fd) as string;
+
+      expect(body).toContain('filename="file"');
+      expect(body).toContain('filename="note.txt"');
+      expect(body).toContain('blob content');
+      expect(body).toContain('file content');
+      expect(Buffer.byteLength(body)).toBe(expectedLength);
+    });
+
     it('checks that input object exists', async () => {
       try {
         // @ts-expect-error check case when SDK is being used without type checking
