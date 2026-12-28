@@ -6,7 +6,7 @@ import axios, {
   AxiosProxyConfig,
   AxiosRequestConfig,
 } from 'axios';
-import * as base64 from 'base-64';
+import base64 from 'base-64';
 import {
   APIErrorOptions,
   APIResponse,

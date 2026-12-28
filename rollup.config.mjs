@@ -10,6 +10,11 @@ if(isProductionBuild) {
   console.log("Production build")
 }
 const distFolder = './dist/'
+
+// Node builds load dependencies from the consumer's node_modules, so that
+// security updates reach them without a new mailgun.js release.
+const dependencies = Object.keys(pkg.dependencies);
+const isDependency = (id) => dependencies.some((name) => id === name || id.startsWith(`${name}/`));
 export default [
   { // only Type declarations
     cache: false,
@@ -102,6 +107,7 @@ export default [
   },
   { // CJS Main build
     input: ['./lib/index.ts'],
+    external: isDependency,
     cache: false,
     output: {
       file: `${distFolder}CJS/mailgun.node.cjs`,
@@ -173,6 +179,7 @@ export default [
 function getESMConfig({isDefinition, isNode}) {
   return {
     input: isDefinition ? ['./lib/definitions.ts'] : ['./lib/index.ts'],
+    external: isNode ? isDependency : undefined,
     cache: false,
     output: {
       file: `./dist/ESM/${isDefinition ? 'definitions' : 'mailgun'}.${isNode ? 'node' : 'browser'}.js`,
