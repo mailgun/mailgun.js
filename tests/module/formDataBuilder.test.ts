@@ -168,6 +168,12 @@ describe('FormDataBuilder', function () {
         });
       });
 
+      it('keeps both string attachments in order', async () => {
+        const { formData } = await builder.createFormData({ attachment: ['first', 'second'] });
+        const files = (formData as FormData).getAll('attachment') as File[];
+        expect(await Promise.all(files.map((file) => file.text()))).toEqual(['first', 'second']);
+      });
+
       it('works with Buffer value', async () => {
         const { formData } = await builder.createFormData({ attachment: Buffer.from('FormData test message') });
         const fdFile = (formData as FormData).get('attachment') as File;
